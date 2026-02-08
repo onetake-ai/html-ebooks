@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML to ePub Converter</title>
+    <link rel="stylesheet" href="https://fonts.bunny.net/css?family=montserrat:300,400,500,600,700">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="app-header">
+        <h1>HTML to ePub Converter</h1>
+        <p class="subtitle">Convert HTML books from GitHub repositories into downloadable ePub files</p>
+    </header>
+
+    <main>
+        <!-- Step 1: Input -->
+        <section id="input-section" class="card">
+            <h2><span class="step-number">1</span> Enter Repository URL</h2>
+            <div class="form-group">
+                <label for="repo-url">GitHub Repository Folder URL</label>
+                <input type="url" id="repo-url"
+                    placeholder="https://github.com/user/repo/tree/main/book-folder">
+                <p class="hint">Paste a link to the GitHub folder containing the book's HTML files</p>
+            </div>
+
+            <div class="naming-toggle">
+                <label class="toggle-label">
+                    <input type="checkbox" id="custom-naming-toggle">
+                    <span>Use custom file naming pattern</span>
+                </label>
+            </div>
+
+            <div id="custom-naming-section" class="custom-naming hidden">
+                <div class="form-group">
+                    <label for="index-file">Index file name</label>
+                    <input type="text" id="index-file" value="index.html" placeholder="index.html">
+                </div>
+                <div class="form-group">
+                    <label for="foreword-file">Foreword file name <span class="optional">(leave empty to skip)</span></label>
+                    <input type="text" id="foreword-file" value="foreword.html" placeholder="foreword.html">
+                </div>
+                <div class="form-group">
+                    <label for="chapter-pattern">Chapter file pattern</label>
+                    <input type="text" id="chapter-pattern" value="chapter-{n}.html"
+                        placeholder="chapter-{n}.html">
+                    <p class="hint">Use <code>{n}</code> as the chapter number placeholder</p>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="chapter-start">Start chapter</label>
+                        <input type="number" id="chapter-start" value="1" min="0">
+                    </div>
+                    <div class="form-group">
+                        <label for="chapter-end">End chapter</label>
+                        <input type="number" id="chapter-end" value="10" min="1">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="epilogue-file">Epilogue file name <span class="optional">(leave empty to skip)</span></label>
+                    <input type="text" id="epilogue-file" value="epilogue.html" placeholder="epilogue.html">
+                </div>
+            </div>
+
+            <button id="analyze-btn" class="btn primary">Analyze Book</button>
+        </section>
+
+        <!-- Step 2: Preview -->
+        <section id="preview-section" class="card hidden">
+            <h2><span class="step-number">2</span> Book Preview</h2>
+            <div id="book-metadata"></div>
+            <div id="book-toc"></div>
+            <div class="button-row">
+                <button id="generate-btn" class="btn primary">Generate ePub</button>
+                <button id="back-btn" class="btn secondary">Back</button>
+            </div>
+        </section>
+
+        <!-- Step 3: Progress -->
+        <section id="progress-section" class="card hidden">
+            <h2><span class="step-number">3</span> Generating ePub</h2>
+            <div class="progress-container">
+                <div class="progress-bar">
+                    <div id="progress-fill" class="progress-fill"></div>
+                </div>
+                <p id="progress-text" class="progress-text">Preparing...</p>
+            </div>
+        </section>
+
+        <!-- Step 4: Download -->
+        <section id="download-section" class="card hidden">
+            <h2><span class="step-number">4</span> Download</h2>
+            <p id="download-info"></p>
+            <div class="button-row">
+                <button id="download-btn" class="btn primary">Download ePub</button>
+                <button id="restart-btn" class="btn secondary">Convert Another Book</button>
+            </div>
+        </section>
+
+        <!-- Error display -->
+        <section id="error-section" class="card error-card hidden">
+            <h2>Error</h2>
+            <p id="error-message"></p>
+            <button id="error-dismiss-btn" class="btn secondary">Dismiss</button>
+        </section>
+    </main>
+
+    <footer class="app-footer">
+        <p>HTML to ePub Converter &middot; v1.0</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
